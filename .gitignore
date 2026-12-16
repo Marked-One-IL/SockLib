@@ -9,7 +9,11 @@
 # Keep those directories.
 !/include/
 !/src/
+!/tests/
+!/.github
 
 # Keep the contents of those directories.
 !/include/**
 !/src/**
+!/tests/**
+!/.github/**
