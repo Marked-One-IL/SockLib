@@ -12,7 +12,7 @@ This library is meant to be used on both ends and is flavored.<br>
 But raw communication methods are still available for more niche cases.<br>
 
 # CMake
-Before creating target.<br>
+Before creating executable.<br>
 ```cmake
 include(FetchContent)
 FetchContent_Declare(SockLib 
@@ -20,7 +20,7 @@ FetchContent_Declare(SockLib
   GIT_TAG main)
 FetchContent_MakeAvailable(SockLib)
 ```
-After creating target.<br>
+After creating executable.<br>
 ```cmake
 target_link_libraries(EXECUTABLE_NAME PRIVATE SockLib)
 ```
