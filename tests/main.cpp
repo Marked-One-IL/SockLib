@@ -1,6 +1,8 @@
 #include <SockLib/Server.hpp>
 #include <SockLib/Sock.hpp>
 #include <SockLib/Obj.hpp>
+#include <iostream>
+#include <exception>
 #include <thread>
 
 // Windows and Unix variants have different out of the box valid port ranges.
@@ -32,7 +34,8 @@ bool client_test(void)
             return true;
         }
     }
-    catch (...) {
+    catch (const std::exception &e) {
+        std::cout << e.what() << '\n';
         return true;
     }
 
@@ -52,7 +55,7 @@ void server_test(SockLib::Server &server, bool &results)
             return;
         }
     }
-    catch (...) {
+    catch (const std::exception &e) {
         results = true;
         return;
     }
@@ -62,15 +65,21 @@ void server_test(SockLib::Server &server, bool &results)
 
 int main()
 {
-    bool server_results {};
-    SockLib::Server server (PORT, SockLib::Server::Reachability::LOOPBACK_ONLY, SockLib::Server::IPver::IPV4_ONLY);
-    std::thread server_thread (server_test, std::ref(server), std::ref(server_results));
+    try {
+        bool server_results {};
+        SockLib::Server server (PORT, SockLib::Server::Reachability::LOOPBACK_ONLY, SockLib::Server::IPver::IPV4_ONLY);
+        std::thread server_thread (server_test, std::ref(server), std::ref(server_results));
 
-    bool client_results = client_test();
+        bool client_results = client_test();
 
-    if (server_thread.joinable()) {
-        server_thread.join();
+        if (server_thread.joinable()) {
+            server_thread.join();
+        }
+
+        return static_cast<int>(server_results || client_results);
+    } catch (const std::exception &e) {
+        std::cout << e.what() << '\n';
     }
 
-    return static_cast<int>(server_results || client_results);
+    return 1;
 }
