@@ -2,7 +2,6 @@
 #define SOCK_LIB_HELPER
 #include <cstdint>
 #include <cstddef>
-#include <limits>
 
 #ifdef _WIN32
 #include <winsock2.h>
@@ -12,20 +11,12 @@
 // Put your unsupported platform specific code here.
 #endif
 
-// Almost 100% of all machines support IEEE-754.
-// But the C standard does not guarantee it.
-static_assert(sizeof(float)  == 4);
-static_assert(sizeof(double) == 8);
-static_assert(std::numeric_limits<float>::is_iec559);
-static_assert(std::numeric_limits<double>::is_iec559);
-
 namespace SockLib
 {
     class Sock;
     class Server;
 
-    class Helper
-    {
+    class Helper    {
     public:
         Helper(void) = delete;
 
@@ -54,7 +45,7 @@ namespace SockLib
         static void   recvAll    (SOCKET &sock, char       *bytes, int size);
         static void   setTimeout (SOCKET &sock, int ms);
         static void   close      (SOCKET &sock);
-        
+
         struct StaticWSAStartupAndCleanup
         {
             StaticWSAStartupAndCleanup(void);

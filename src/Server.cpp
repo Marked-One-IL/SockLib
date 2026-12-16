@@ -21,7 +21,7 @@ SockLib::Sock SockLib::Server::accept(void) const
 }
 
 SockLib::Sock SockLib::Server::initServer(std::uint16_t port, SockLib::Server::Reachability reachability, SockLib::Server::IPver ipVersion)
-{ assert((reachability == SockLib::Server::Reachability::LOOPBACK_ONLY) || (reachability == SockLib::Server::Reachability::FULLY_REACHABLE)); 
+{ assert((reachability == SockLib::Server::Reachability::LOOPBACK_ONLY) || (reachability == SockLib::Server::Reachability::FULLY_REACHABLE));
   assert((ipVersion == SockLib::Server::IPver::IPV4_ONLY) || (ipVersion == SockLib::Server::IPver::IPV6_ONLY) || (ipVersion == SockLib::Server::IPver::BOTH_IPV4N6));
 
     return SockLib::Sock(SockLib::Helper::serverInit(static_cast<SockLib::Helper::PortType>(port),

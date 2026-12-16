@@ -5,9 +5,6 @@
 #include <string_view>
 #include <vector>
 #include <span>
-#include <tuple>
-#include <utility>
-#include <limits>
 #include <cstdint>
 #include <cstddef>
 
@@ -34,6 +31,7 @@ namespace SockLib
         return std::tie(__VA_ARGS__); \
     }
 
+// Supported types.
 namespace SockLib::Obj
 {
     using Int8      = std::int8_t;

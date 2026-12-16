@@ -158,7 +158,7 @@ void SockLib::Sock::sendFile(const std::filesystem::path &filePath, SockLib::Soc
         this->sendUint64(size);
 
         std::uint64_t remaining = size;
-        while (remaining != 0) 
+        while (0 != remaining)
         {
             std::uint64_t currentSize = (remaining > static_cast<std::uint64_t>(chunkSize)) ? static_cast<std::uint64_t>(chunkSize) : remaining;
 
@@ -339,7 +339,7 @@ void SockLib::Sock::recvFile(const std::filesystem::path &filePath, SockLib::Soc
         }
 
         std::uint64_t remaining = size;
-        while (remaining != 0)
+        while (0 != remaining)
         {
             std::uint64_t currentSize = (remaining > static_cast<std::uint64_t>(chunkSize)) ? static_cast<std::uint64_t>(chunkSize) : remaining;
 
@@ -375,7 +375,7 @@ void SockLib::Sock::recvRawAllBytes(std::byte *bytes, std::size_t size)
 }
 std::size_t SockLib::Sock::recvRawSomeBytes(std::byte *bytes, std::size_t size)
 { assert((nullptr != bytes) || (0 != size)); assert(SockLib::Sock::MAX_SIZE >= size);
-    
+
     return static_cast<std::size_t>(SockLib::Helper::recv(this->m_sock, reinterpret_cast<SockLib::Helper::Byte*>(bytes),
            static_cast<SockLib::Helper::Size>(size)));
 }

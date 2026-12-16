@@ -3,7 +3,6 @@
 #include <SockLib/Helper.hpp>
 #include <SockLib/Sock.hpp>
 #include <cstdint>
-#include <chrono>
 
 namespace SockLib
 {
@@ -33,7 +32,7 @@ namespace SockLib
     private:
         // This is used to safely assert before construction.
         static SockLib::Sock initServer(std::uint16_t port, SockLib::Server::Reachability reachability, SockLib::Server::IPver ipVersion);
-        
+
         SockLib::Sock m_serverSock;
     };
 }

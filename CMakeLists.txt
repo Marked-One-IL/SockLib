@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.20)
 project(SockLib LANGUAGES CXX)
 
-add_library(SockLib STATIC  
+add_library(SockLib STATIC
  "src/Exception.cpp"
  "src/Helper.cpp"
  "src/Server.cpp"

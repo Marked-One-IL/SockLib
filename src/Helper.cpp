@@ -1,9 +1,9 @@
 #include <SockLib/Helper.hpp>
 #include <SockLib/Exception.hpp>
-#include <iostream>
-#include <bit>
+#include <format>
 #include <cstdlib>
 #include <cassert>
+#include <bit>
 
 #ifdef _WIN32
 #include <ws2tcpip.h>
@@ -31,7 +31,7 @@ std::uint16_t SockLib::Helper::normalizeUint16(std::uint16_t i)
 std::uint32_t SockLib::Helper::normalizeUint32(std::uint32_t i)
 {
     if constexpr (std::endian::native == std::endian::big) {
-        return ((i & 0x000000FFu) << 24) | 
+        return ((i & 0x000000FFu) << 24) |
                ((i & 0x0000FF00u) << 8)  |
                ((i & 0x00FF0000u) >> 8)  |
                ((i & 0xFF000000u) >> 24);
@@ -121,7 +121,7 @@ SockLib::Helper::Sock SockLib::Helper::connect(const char *address, const char *
     hints.ai_protocol = IPPROTO_TCP;
     addrinfo *result = nullptr;
     int err = getaddrinfo(address, port, &hints, &result);
-    if (0 != err) { 
+    if (0 != err) {
         throw SockLib::Exception(std::format("Could not resolve '{}:{}' (getaddrinfo error {})", address, port, err));
     }
 
@@ -220,15 +220,14 @@ SockLib::Helper::StaticWSAStartupAndCleanup::StaticWSAStartupAndCleanup(void)
     WSADATA wsa{};
     int res = WSAStartup(MAKEWORD(2, 2), &wsa);
     if (0 != res) {
-        std::cerr << std::format("Failed to initialize WSA (WSAStartup() error {})\n", res);
-        std::exit(EXIT_FAILURE); // An exception is not enough. Because the program cannot continue.
+        throw SockLib::Exception(std::format("Failed to initialize WSA (WSAStartup() error {})", res));
     }
 }
 SockLib::Helper::StaticWSAStartupAndCleanup::~StaticWSAStartupAndCleanup(void)
 {
     if (0 != WSACleanup()) {
+        // This is executed in a state of exit anyway. Throwing in a deconstructor is undefined behavior and can cancel other static deconstructors.
         std::cerr << std::format("Failed to destruct WSA (WSA error {})\n", WSAGetLastError());
-        // No exit. We must preserve the static destructors. And this is in the state of exit anyway.
     }
 }
 
@@ -300,7 +299,7 @@ int SockLib::Helper::connect(const char *address, const char *port)
     hints.ai_protocol = IPPROTO_TCP;
     addrinfo *result = nullptr;
     int err = getaddrinfo(address, port, &hints, &result);
-    if (0 != err) { 
+    if (0 != err) {
         throw SockLib::Exception(std::format("Could not resolve '{}:{}' (getaddrinfo error {})", address, port, err));
     }
 

@@ -7,8 +7,6 @@
 #include <string_view>
 #include <vector>
 #include <chrono>
-#include <limits>
-#include <fstream>
 #include <filesystem>
 #include <type_traits>
 #include <cassert>
@@ -24,7 +22,7 @@ namespace SockLib
         {
             TXT,
             BIN
-        };        
+        };
 
         inline static constexpr std::uint64_t             MAX_FILE_SIZE      = 9223372036854775807; // 8EiB - 1.
         inline static constexpr std::size_t               MAX_SIZE           = 2147483647; // 2GiB - 1.
@@ -44,7 +42,7 @@ namespace SockLib
         Sock(SockLib::Sock &&other) noexcept;
         SockLib::Sock& operator = (SockLib::Sock &&other) noexcept;
 
-        template <typename Obj>                              
+        template <typename Obj>
         void sendObj(const Obj &obj);
 
         // Can use SockLib::Obj::Str/Bytes.
@@ -102,12 +100,12 @@ namespace SockLib
 
     private:
         Sock(SockLib::Helper::Sock new_socket);
-        
+
         template <typename Obj, typename ...ConstructorArgs>
         Obj recvObjDynamicImpl(std::size_t dynamicBytesLimit, std::size_t &outGainedDynamicBytes, ConstructorArgs &&...constructorArgs);
 
         SockLib::Helper::Sock m_sock;
-        
+
         friend class SockLib::Server;
     };
 }
@@ -115,7 +113,7 @@ namespace SockLib
 template <typename Obj>
 inline void SockLib::Sock::sendObj(const Obj &obj)
 {
-    std::apply([this](const auto &...field) {([&] 
+    std::apply([this](const auto &...field) {([&]
     {
         using Type = std::remove_cvref_t<decltype(field)>;
 
@@ -182,7 +180,7 @@ inline void SockLib::Sock::sendObj(const Obj &obj)
 template <typename Obj, typename ...ConstructorArgs>
 inline Obj SockLib::Sock::recvObjDynamic(std::size_t dynamicMaxBytes, ConstructorArgs &&...constructorArgs)
 { assert(SockLib::Sock::MAX_SIZE >= dynamicMaxBytes);
-    
+
     std::size_t discardMe = 0;
     return this->recvObjDynamicImpl<Obj>(dynamicMaxBytes, discardMe, std::forward<ConstructorArgs>(constructorArgs)...);
 }
@@ -253,7 +251,7 @@ inline Obj SockLib::Sock::recvObjDynamicImpl(std::size_t dynamicMaxBytes, std::s
     Obj obj(std::forward<ConstructorArgs>(constructorArgs)...);
     std::size_t gainedDynamicBytes = 0;
 
-    std::apply([&](auto &...field) {([&] 
+    std::apply([&](auto &...field) {([&]
     {
         using Type = std::remove_reference_t<decltype(field)>;
         if (gainedDynamicBytes > dynamicMaxBytes) {
