@@ -7,6 +7,7 @@
 
 #ifdef _WIN32
 #include <ws2tcpip.h>
+#include <iostream>
 #elif defined(__linux__) || defined(__APPLE__)
 #include <netinet/in.h>
 #include <netdb.h>
