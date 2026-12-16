@@ -3,6 +3,13 @@
 #include <SockLib/Obj.hpp>
 #include <thread>
 
+// Windows and Unix variants have different out of the box valid port ranges.
+#ifdef _WIN32
+#define PORT 4600
+#else
+#define PORT 8080
+#endif
+
 struct Payload
 {
     SockLib::Obj::Int   v1{};
@@ -16,7 +23,7 @@ private:
 bool client_test(void)
 {
     try {
-        SockLib::Sock server = SockLib::Sock::connect(SockLib::Sock::LOOPBACK_IPV4_ADDR, 8082);
+        SockLib::Sock server = SockLib::Sock::connect(SockLib::Sock::LOOPBACK_IPV4_ADDR, PORT);
         Payload other_payload { 100, 256.256f, "Another Hello, World!" };
         server.sendObj(other_payload);
         Payload my_payload = server.recvObjDynamic<Payload>(1024);
@@ -56,7 +63,7 @@ void server_test(SockLib::Server &server, bool &results)
 int main()
 {
     bool server_results {};
-    SockLib::Server server (8082, SockLib::Server::Reachability::LOOPBACK_ONLY, SockLib::Server::IPver::IPV4_ONLY);
+    SockLib::Server server (PORT, SockLib::Server::Reachability::LOOPBACK_ONLY, SockLib::Server::IPver::IPV4_ONLY);
     std::thread server_thread (server_test, std::ref(server), std::ref(server_results));
 
     bool client_results = client_test();
