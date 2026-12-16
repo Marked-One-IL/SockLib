@@ -13,7 +13,6 @@ But raw communication methods are still available for more niche cases.<br>
 
 # CMake
 Before creating target.<br>
-- Make sure the library is in the directory 'third_party'.
 ```cmake
 include(FetchContent)
 FetchContent_Declare(SockLib 
