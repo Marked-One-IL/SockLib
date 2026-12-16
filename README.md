@@ -16,7 +16,9 @@ Before creating target.<br>
 - Make sure the library is in the directory 'third_party'.
 ```cmake
 include(FetchContent)
-FetchContent_Declare(SockLib GIT_REPOSITORY "https://github.com/Marked-One-IL/SockLib.git" GIT_TAG main)
+FetchContent_Declare(SockLib 
+  GIT_REPOSITORY "https://github.com/Marked-One-IL/SockLib.git"
+  GIT_TAG main)
 FetchContent_MakeAvailable(SockLib)
 ```
 After creating target.<br>
