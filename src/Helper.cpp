@@ -1,9 +1,11 @@
 #include <SockLib/Helper.hpp>
 #include <SockLib/Exception.hpp>
+#include <asm-generic/socket.h>
 #include <format>
 #include <cstdlib>
 #include <cassert>
 #include <bit>
+#include <sys/socket.h>
 
 #ifdef _WIN32
 #include <ws2tcpip.h>
@@ -239,8 +241,13 @@ int SockLib::Helper::serverInit(std::uint16_t port, bool loopback, bool ipv4, bo
     if (!ipv6)
     {
         int sock = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
+
         if (-1 == sock) {
             throw SockLib::Exception(std::format("Failed to initialize socket (errno error {})", errno));
+        }
+        int opt = 1;
+        if (0 > setsockopt(sock, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt))) {
+            throw SockLib::Exception(std::format("Failed to make socket address reusable (errno error {})", errno));
         }
 
         sockaddr_in serverAddress{};
