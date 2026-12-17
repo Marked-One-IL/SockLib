@@ -1,6 +1,5 @@
 #include <SockLib/Helper.hpp>
 #include <SockLib/Exception.hpp>
-#include <asm-generic/socket.h>
 #include <format>
 #include <cstdlib>
 #include <cassert>
