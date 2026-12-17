@@ -4,7 +4,6 @@
 #include <cstdlib>
 #include <cassert>
 #include <bit>
-#include <sys/socket.h>
 
 #ifdef _WIN32
 #include <ws2tcpip.h>
