@@ -1,7 +1,6 @@
 #include <SockLib/Helper.hpp>
 #include <SockLib/Exception.hpp>
 #include <format>
-#include <cstdlib>
 #include <cassert>
 #include <bit>
 

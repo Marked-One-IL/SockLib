@@ -1,11 +1,11 @@
 #ifndef SOCK_LIB_HELPER
 #define SOCK_LIB_HELPER
 #include <cstdint>
-#include <cstddef>
 
 #ifdef _WIN32
 #include <winsock2.h>
 #elif defined(__linux__) || defined(__APPLE__)
+#include <cstddef>
 #include <sys/socket.h>
 #else
 // Put your unsupported platform specific code here.
