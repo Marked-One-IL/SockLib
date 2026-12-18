@@ -326,8 +326,6 @@ void SockLib::Sock::recvFile(const std::filesystem::path &filePath, SockLib::Soc
 
     try
     {
-        file.open(filePath, ((fileMode == SockLib::Sock::FileMode::BIN) ? std::ios::binary : std::ios::openmode(0)) | std::ios::trunc);
-
         std::uint64_t size = this->recvUint64();
         if (SockLib::Sock::MAX_FILE_SIZE < size) {
             this->close();
@@ -337,6 +335,7 @@ void SockLib::Sock::recvFile(const std::filesystem::path &filePath, SockLib::Soc
             this->close();
             throw SockLib::Exception(std::format("Received file size='{}' exceeds given max-bytes='{}'", size, maxBytes));
         }
+        file.open(filePath, ((fileMode == SockLib::Sock::FileMode::BIN) ? std::ios::binary : std::ios::openmode(0)) | std::ios::trunc);
 
         std::uint64_t remaining = size;
         while (0 != remaining)

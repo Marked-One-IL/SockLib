@@ -238,7 +238,6 @@ int SockLib::Helper::serverInit(std::uint16_t port, bool loopback, bool ipv4, bo
     if (!ipv6)
     {
         int sock = socket(AF_INET, SOCK_STREAM, IPPROTO_TCP);
-
         if (-1 == sock) {
             throw SockLib::Exception(std::format("Failed to initialize socket (errno error {})", errno));
         }
@@ -269,6 +268,10 @@ int SockLib::Helper::serverInit(std::uint16_t port, bool loopback, bool ipv4, bo
     int sock = socket(AF_INET6, SOCK_STREAM, IPPROTO_TCP);
     if (-1 == sock) {
         throw SockLib::Exception(std::format("Failed to initialize socket (errno error {})", errno));
+    }
+    int opt = 1;
+    if (0 > setsockopt(sock, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt))) {
+        throw SockLib::Exception(std::format("Failed to make socket address reusable (errno error {})", errno));
     }
 
     int ipv6Only = static_cast<int>(!ipv4);
