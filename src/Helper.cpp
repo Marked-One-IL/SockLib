@@ -423,7 +423,7 @@ void SockLib::Helper::close(int &sock)
 int SockLib::Helper::disableSigpipe(int sock)
 {
     int value = 1;
-    if (-1 == setsockopt(sock, SOL_SOCKET, SO_NOSIGPIPE, &value, static_cast<socklen_t>(sizeof(value)))) {
+    if (-1 == setsockopt(sock, SOL_SOCKET, SO_NOSIGPIPE, &value, sizeof(value))) {
         return errno;
     }
     return 0;
