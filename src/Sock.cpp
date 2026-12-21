@@ -383,3 +383,15 @@ SockLib::Sock::Sock(SockLib::Helper::Sock new_socket) :
     m_sock(new_socket)
 {
 }
+
+#ifdef _WIN32 // Helper::Sock is not used for explicit method signature.
+SOCKET SockLib::Sock::getRawSock(void) const
+{
+    return this->m_sock;
+}
+#elif defined(__linux__) || defined(__APPLE__)
+int SockLib::Sock::getRawSock(void) const
+{
+    return this->m_sock;
+}
+#endif

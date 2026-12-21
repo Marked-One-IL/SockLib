@@ -29,3 +29,15 @@ SockLib::Sock SockLib::Server::initServer(std::uint16_t port, SockLib::Server::R
         ipVersion == SockLib::Server::IPver::IPV4_ONLY || ipVersion == SockLib::Server::IPver::BOTH_IPV4N6 ? true : false,
         ipVersion == SockLib::Server::IPver::IPV6_ONLY || ipVersion == SockLib::Server::IPver::BOTH_IPV4N6 ? true : false));
 }
+
+#ifdef _WIN32 // Helper::Sock is not used for explicit method signature.
+SOCKET SockLib::Server::getRawServerSock(void) const
+{
+    return this->m_serverSock.getRawSock();
+}
+#elif defined(__linux__) || defined(__APPLE__)
+int SockLib::Server::getRawServerSock(void) const
+{
+    return this->m_serverSock.getRawSock();
+}
+#endif

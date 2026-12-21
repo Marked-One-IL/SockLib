@@ -53,19 +53,19 @@ namespace SockLib
         template <typename Obj, typename ...ConstructorArgs>
         Obj recvObjStatic(ConstructorArgs &&...constructorArgs);
 
-        void sendInt8    (std::int8_t                            i);
-        void sendUint8   (std::uint8_t                           i);
-        void sendInt16   (std::int16_t                           i);
-        void sendUint16  (std::uint16_t                          i);
-        void sendInt32   (std::int32_t                           i);
-        void sendUint32  (std::uint32_t                          i);
-        void sendInt64   (std::int64_t                           i);
-        void sendUint64  (std::uint64_t                          i);
-        void sendFloat32 (SockLib::Helper::float32_t             f);
-        void sendFloat64 (SockLib::Helper::float64_t             f);
-        void sendBytes   (const std::byte *bytes, std::size_t size); // On the network this is specified with a size - [uint32_t: size][byte[] N]
+        void sendInt8    (std::int8_t                i);
+        void sendUint8   (std::uint8_t               i);
+        void sendInt16   (std::int16_t               i);
+        void sendUint16  (std::uint16_t              i);
+        void sendInt32   (std::int32_t               i);
+        void sendUint32  (std::uint32_t              i);
+        void sendInt64   (std::int64_t               i);
+        void sendUint64  (std::uint64_t              i);
+        void sendFloat32 (SockLib::Helper::float32_t f);
+        void sendFloat64 (SockLib::Helper::float64_t f);
+        void sendBytes   (const std::byte              *bytes, std::size_t size); // On the network this is specified with a size - [uint32_t: size][byte[] N]
         void sendBytes   (const std::vector<std::byte> &bytes); // On the network this is specified with a size - [uint32_t: size][byte[] N]
-        void sendBytes   (std::span<const std::byte> bytes); // On the network this is specified with a size - [uint32_t: size][byte[] N]
+        void sendBytes   (std::span<const std::byte>    bytes); // On the network this is specified with a size - [uint32_t: size][byte[] N]
 
         void sendBool  (bool             b); // On the network it's 'std::uint8_t'.
         void sendChar  (char             c); // On the network it's 'std::uint8_t'.
@@ -97,6 +97,12 @@ namespace SockLib
         std::size_t sendRawSomeBytes (const std::byte *bytes, std::size_t size); // Send bytes as the OS can. For size > 0: Sent bytes will be at least one.
         void        recvRawAllBytes  (std::byte       *bytes, std::size_t size);
         std::size_t recvRawSomeBytes (std::byte       *bytes, std::size_t size); // Recieve bytes as the OS can. For size > 0: Recievd bytes will be at least one.
+
+        #ifdef _WIN32 // SockLib::Helper::Sock is not used for explicit method signature.
+        SOCKET getRawSock(void) const;
+        #elif defined(__linux__) || defined(__APPLE__)
+        int    getRawSock(void) const;
+        #endif
 
     private:
         Sock(SockLib::Helper::Sock new_socket);
