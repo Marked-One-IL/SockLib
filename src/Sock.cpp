@@ -142,7 +142,6 @@ void SockLib::Sock::sendFile(const std::filesystem::path &filePath, SockLib::Soc
 
     std::ifstream file;
     file.exceptions(std::ofstream::badbit | std::ofstream::failbit);
-    std::unique_ptr<std::byte[]> chunk = std::make_unique<std::byte[]>(chunkSize);
 
     try
     {
@@ -157,6 +156,7 @@ void SockLib::Sock::sendFile(const std::filesystem::path &filePath, SockLib::Soc
         file.seekg(0, std::ios::beg);
         this->sendUint64(size);
 
+        std::unique_ptr<std::byte[]> chunk = std::make_unique<std::byte[]>(chunkSize);
         std::uint64_t remaining = size;
         while (0 != remaining)
         {
@@ -322,7 +322,6 @@ void SockLib::Sock::recvFile(const std::filesystem::path &filePath, SockLib::Soc
 
     std::ofstream file;
     file.exceptions(std::ofstream::badbit | std::ofstream::failbit);
-    std::unique_ptr<std::byte[]> chunk = std::make_unique<std::byte[]>(chunkSize);
 
     try
     {
@@ -337,6 +336,7 @@ void SockLib::Sock::recvFile(const std::filesystem::path &filePath, SockLib::Soc
         }
         file.open(filePath, ((fileMode == SockLib::Sock::FileMode::BIN) ? std::ios::binary : std::ios::openmode(0)) | std::ios::trunc);
 
+        std::unique_ptr<std::byte[]> chunk = std::make_unique<std::byte[]>(chunkSize);
         std::uint64_t remaining = size;
         while (0 != remaining)
         {
