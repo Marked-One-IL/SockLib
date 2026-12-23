@@ -243,7 +243,9 @@ int SockLib::Helper::serverInit(std::uint16_t port, bool loopback, bool ipv4, bo
         }
         int opt = 1;
         if (0 > setsockopt(sock, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt))) {
-            throw SockLib::Exception(std::format("Failed to make socket address reusable (errno error {})", errno));
+            int err = errno;
+            ::close(sock);
+            throw SockLib::Exception(std::format("Failed to make socket address reusable (errno error {})", err));
         }
 
         sockaddr_in serverAddress{};
@@ -271,7 +273,9 @@ int SockLib::Helper::serverInit(std::uint16_t port, bool loopback, bool ipv4, bo
     }
     int opt = 1;
     if (0 > setsockopt(sock, SOL_SOCKET, SO_REUSEADDR, &opt, sizeof(opt))) {
-        throw SockLib::Exception(std::format("Failed to make socket address reusable (errno error {})", errno));
+        int err = errno;
+        ::close(sock);
+        throw SockLib::Exception(std::format("Failed to make socket address reusable (errno error {})", err));
     }
 
     int ipv6Only = static_cast<int>(!ipv4);
