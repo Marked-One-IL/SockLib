@@ -384,7 +384,7 @@ SockLib::Sock::Sock(SockLib::Helper::Sock new_socket) :
 {
 }
 
-#ifdef _WIN32 // Helper::Sock is not used for explicit method signature.
+#ifdef _WIN32 // SockLib::Helper::Sock is not used for explicit method signature.
 SOCKET SockLib::Sock::getRawSock(void) const
 {
     return this->m_sock;
