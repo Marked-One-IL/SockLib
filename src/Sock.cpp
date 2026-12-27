@@ -129,12 +129,6 @@ void SockLib::Sock::sendFloat(float f)
 }
 void SockLib::Sock::sendStr(std::string_view s)
 {
-#ifndef NDEBUG
-    for (auto c : s) {
-        unsigned char uc = static_cast<unsigned char>(c);
-        assert(('\x20' <= uc) && ('\x7E' >= uc));
-    }
-#endif
     this->sendBytes(reinterpret_cast<const std::byte*>(s.data()), static_cast<std::size_t>(s.size()));
 }
 void SockLib::Sock::sendFile(const std::filesystem::path &filePath, SockLib::Sock::FileMode fileMode, std::size_t chunkSize)
@@ -306,14 +300,6 @@ std::string SockLib::Sock::recvStr(std::size_t maxBytes)
 
     std::string s(static_cast<std::string::size_type>(size), '\0');
     this->recvRawAllBytes(reinterpret_cast<std::byte*>(s.data()), size);
-
-    for (auto c : s) {
-        unsigned char uc = static_cast<unsigned char>(c);
-        if (('\x20' > uc) || ('\x7E' < uc)) {
-            this->close();
-            throw SockLib::Exception("Received string is malformed");
-        }
-    }
 
     return s;
 }
